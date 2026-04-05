@@ -23,8 +23,8 @@ jobs:
     - name: Clone dependencies
       run: |
         # Use forked vial-gui with Keychron support
-        git clone --branch vial-keychron https://github.com/tymon3310/vial-gui.git
-        git clone https://github.com/vial-kb/via-keymap-precompiled.git
+        git clone --branch vial-keychron https://github.com/ekl40/vial-gui.git
+        git clone https://github.com/ekl40/via-keymap-precompiled.git
 
     - name: Cache emsdk
       id: cache-emsdk
@@ -64,17 +64,17 @@ jobs:
         path: src/build
 
     - name: Setup Pages
-      if: github.ref == 'refs/heads/main'
+      if: github.ref == 'refs/heads/keychron'
       uses: actions/configure-pages@v4
 
     - name: Upload to Pages
-      if: github.ref == 'refs/heads/main'
+      if: github.ref == 'refs/heads/keychron'
       uses: actions/upload-pages-artifact@v3
       with:
         path: src/build
 
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/keychron'
     needs: build
     runs-on: ubuntu-latest
     environment:
